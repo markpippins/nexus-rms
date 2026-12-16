@@ -17,9 +17,9 @@ if ! kill -0 $SRV_PID 2>/dev/null; then
   exit 1
 fi
 
-echo "=== Starting Angular dev server (on :4210, proxying /api to :3101) ==="
+echo "=== Starting Angular dev server (on :4210, proxying /api, /substance and /ui-event-bus) ==="
 cd "$SCRIPT_DIR"
-npx ng serve --proxy-config proxy.conf.json &
+npx ng serve --proxy-config proxy.conf.js &
 NG_PID=$!
 
 cleanup() {
